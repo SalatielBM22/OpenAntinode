@@ -18,6 +18,14 @@
 | KFR | GPL-2.0-or-later or commercial | Project README | Allowed |
 | FFTW | GPL-2.0-or-later or commercial | License page | Allowed; independent check in tests |
 | FFTL.jl and its `libfftl` | MIT | `LICENSE` at `591dc37` (v0.3.6) | Optional FFT backend |
+| `pocketfft` | BSD-3-Clause | GitHub repo metadata at `2b80f5e`; verify `LICENSE.md` full text before wiring | Planned (P0 sanitizer/fast FFT, ADR-0012) |
+| `jsoncons` | BSL-1.0 | Release `v1.10.0` (`9e57e42`); verify `LICENSE` full text before wiring | Planned (P0 JSON Schema 2020-12, ADR-0012) |
+| `toml++` | MIT | GitHub repo metadata at `v3.5.3` (`e2d7b89`); verify `LICENSE` full text before wiring | Planned (P0 PhaseCraft recipe writer, ADR-0012) |
+| `CLI11` | BSD-3-Clause | Release `v2.7.2` (`cbd58a3`); verify `LICENSE` full text before wiring | Planned (P0 `oa` CLI, ADR-0012) |
+| `libsodium` | ISC | Release `1.0.23-RELEASE`; verify `LICENSE` full text before wiring | Planned (P0 SHA-256 via system C ABI, ADR-0012) |
+| `Catch2` | BSL-1.0 | GitHub repo metadata at `v3.16.1` (`0809213`); verify `LICENSE.txt` full text before wiring | Planned (P0 unit tests, ADR-0012) |
+| `Eigen` (3.4.x, `EIGEN_MPL2_ONLY`) | MPL-2.0 | Pending full `COPYING.MPL2` check at pinned 3.4.x tag | Planned (P1 Ceres dependency, ADR-0012) |
+| `dr_wav` (`dr_libs`) | MIT-0 or Unlicense | Commit `48837c8`; verify `LICENSE` full text before wiring | Planned (P1 WAV impulse response reader, ADR-0012) |
 | SCS | MIT | `LICENSE.txt` at `090d8d0` | Planned |
 | Ceres Solver | BSD-3-Clause | `LICENSE` at `320296a` | Planned |
 | Clarabel.cpp | Apache-2.0 | `LICENSE.md` at `0de6259` | Alternative to SCS |
