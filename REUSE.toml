@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+version = 1
+
+[[annotations]]
+path = ["README.md", "LEGAL.md", "LICENSING.md", "CONTRIBUTING.md", "NOTICE", ".gitignore", ".github/**", "docs/**", "spec/**", "hardware/README.md"]
+SPDX-FileCopyrightText = "2027 OpenAntinode Contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["core/**", "adapters/**", "solvers/**", "apps/**", "targets/**", "sim/**", "CMakeLists.txt", "CMakePresets.json"]
+SPDX-FileCopyrightText = "2027 OpenAntinode Contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"

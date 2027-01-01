@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "id": "example_synthetic",
+  "room_id": "example_box",
+  "sample_rate_hz": 48000,
+  "timing_reference": "none",
+  "level_reference": "relative",
+  "positions": [
+    {
+      "receiver_id": "pos1",
+      "weight": 1.0,
+      "response": { "path": "pos1.frd", "sha256": "721eebf2e796c8ee4b9d5a02695d61c59913ed24aa0933509e8221b7b6b793e2", "format": "frd" }
+    },
+    {
+      "receiver_id": "pos2",
+      "weight": 1.0,
+      "response": { "path": "pos2.frd", "sha256": "796d5c48399ad5cb9ee37fafb6c7c66dff15846b7f852c64a54dbed069ea0bb1", "format": "frd" }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Solver result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "engine", "engine_version", "status", "warnings"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "request_id": { "type": "string", "pattern": "^[a-z0-9_-]+$(?!\\n)" },
+    "engine": { "enum": ["modal_rect", "isimpa_spps", "isimpa_tc", "fdtd", "enclosure_ts", "pa_coherent"] },
+    "engine_version": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["ok", "error"] },
+    "error": { "type": "string" },
+    "valid_range_hz": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "path", "sha256"],
+        "properties": {
+          "kind": { "enum": ["transfer_function_complex", "energy_response", "reverberation_time", "modes", "impedance_curve", "excursion"] },
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  },
+  "if": { "properties": { "status": { "const": "ok" } } },
+  "then": { "required": ["valid_range_hz", "outputs"], "not": { "required": ["error"] } },
+  "else": { "required": ["error"] }
+}

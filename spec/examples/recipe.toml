@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# What the PhaseCraft bridge must write for correction.example.json + measurement.example.json.
+# The mask has no recipe field: it is checked against the compiled taps afterwards.
+# Values are illustrative: schema-checked only, never compiled.
+schemaVersion = "0.3.0"
+name = "example_cut_only_bass"
+workflow = "FIR_SYNTHESIS"
+
+[specification]
+fs_hz = 48000.0
+target = "flat"
+band_low_hz = 30.0
+band_high_hz = 16000.0
+max_boost_db = 3.0
+max_cut_db = -12.0
+max_group_delay_ms = 80.0
+max_preringing_db = -30.0
+max_true_peak_dbtp = -1.0
+schroeder_hz = 250.0
+max_modal_boost_db = 0.0
+
+[specification.measurement]
+files = ["pos1.frd", "pos2.frd"]
+weights = [1.0, 1.0]
+
+[design]
+method = "adjoint_grad"
+phase_mode = "minimum"
+n_taps = 8191
+n_fft = 16384
+seed = 20270101
+
+[quantization]
+coeff_format = "Q1.23"
+
+[export]
+targets = ["manifest"]

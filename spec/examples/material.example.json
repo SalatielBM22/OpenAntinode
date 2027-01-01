@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1.0",
+  "id": "example_foam_50mm",
+  "name": "Example porous panel (illustrative values, not a product)",
+  "provenance": { "source": "invented for the contract example", "method": "estimate", "license": "Apache-2.0" },
+  "mounting": "directly on a rigid wall",
+  "bands": {
+    "center_hz": [125, 250, 500, 1000, 2000, 4000],
+    "absorption": [0.15, 0.35, 0.75, 0.95, 0.95, 0.9],
+    "scattering": [0.05, 0.05, 0.1, 0.1, 0.15, 0.2]
+  },
+  "porous": {
+    "layers": [{ "model": "miki", "thickness_m": 0.05, "flow_resistivity_pa_s_m2": 12000 }],
+    "backing": "rigid"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "0.1.0",
+  "id": "example_woofer",
+  "name": "Example 8 inch woofer (illustrative values, not a product)",
+  "thiele_small": {
+    "fs_hz": 35,
+    "qes": 0.45,
+    "qms": 4.0,
+    "vas_m3": 0.03,
+    "re_ohm": 5.8,
+    "sd_m2": 0.022,
+    "xmax_m": 0.006
+  },
+  "enclosure": { "type": "sealed", "volume_m3": 0.02 }
+}

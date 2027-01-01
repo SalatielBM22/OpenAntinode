@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "request_id": "example_modes",
+  "engine": "modal_rect",
+  "room": {
+    "path": "room.example.json",
+    "sha256": "b215e6bdbbdacefde41ce0b4472574e889aa6176aafd115c9adb480b578aa902"
+  },
+  "materials": [
+    {
+      "path": "material.example.json",
+      "sha256": "4a3b6efa1e718c0acc92131d08514545b85ad6fd79675eeb74f6fd7afcfea7f4"
+    }
+  ],
+  "freq_range_hz": [
+    20,
+    200
+  ],
+  "seed": 1
+}

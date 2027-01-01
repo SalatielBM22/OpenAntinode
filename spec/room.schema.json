@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Room",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "environment", "vertices_m", "faces", "capture"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]+$(?!\\n)" },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["temperature_c", "relative_humidity_pct", "pressure_pa"],
+      "properties": {
+        "temperature_c": { "type": "number", "minimum": -40, "maximum": 60 },
+        "relative_humidity_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "pressure_pa": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "vertices_m": { "type": "array", "minItems": 4, "items": { "$ref": "#/$defs/point" } },
+    "faces": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "vertices", "material_id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "vertices": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "integer", "minimum": 0 } },
+          "material_id": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/device" } },
+    "receivers": { "type": "array", "items": { "$ref": "#/$defs/device" } },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "uncertainty_m"],
+      "properties": {
+        "method": { "enum": ["manual", "esp32_tof", "imported_mesh", "roomplan", "photo_ai"] },
+        "uncertainty_m": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "point": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "position_m"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "position_m": { "$ref": "#/$defs/point" },
+        "loudspeaker_id": { "type": "string" },
+        "aim_deg": { "description": "yaw, pitch, roll. Needed by pa_coherent.", "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number", "minimum": -180, "maximum": 180 } }
+      }
+    }
+  }
+}

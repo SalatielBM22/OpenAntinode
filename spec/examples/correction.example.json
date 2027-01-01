@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "id": "example_cut_only_bass",
+  "measurement_set_id": "example_synthetic",
+  "sample_rate_hz": 48000,
+  "target": "flat",
+  "band_hz": [30, 16000],
+  "mask": [
+    { "f_low_hz": 0, "f_high_hz": 30, "policy": "do_not_correct" },
+    { "f_low_hz": 30, "f_high_hz": 250, "policy": "attenuation_only" },
+    { "f_low_hz": 250, "f_high_hz": 16000, "policy": "allow" },
+    { "f_low_hz": 16000, "f_high_hz": 24000, "policy": "do_not_correct" }
+  ],
+  "constraints": {
+    "max_boost_db": 3,
+    "max_cut_db": -12,
+    "max_taps": 8191,
+    "phase_mode": "minimum",
+    "max_group_delay_ms": 80,
+    "max_preringing_db": -30,
+    "max_true_peak_dbtp": -1,
+    "schroeder_hz": 250,
+    "max_modal_boost_db": 0,
+    "mask_tolerance_db": 0.5
+  }
+}

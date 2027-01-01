@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Material",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "provenance"],
+  "anyOf": [
+    { "required": ["bands"] },
+    { "required": ["porous"] },
+    { "required": ["surface_impedance"] },
+    { "required": ["mechanical"] }
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9_-]+$(?!\\n)" },
+    "name": { "type": "string", "minLength": 1 },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "method", "license"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "method": { "enum": ["reverberation_room", "impedance_tube", "in_situ_fit", "datasheet", "literature_table", "estimate"] },
+        "license": { "type": "string", "minLength": 1 },
+        "note": { "type": "string" }
+      }
+    },
+    "mounting": { "type": "string" },
+    "bands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["center_hz", "absorption"],
+      "properties": {
+        "center_hz": { "$ref": "#/$defs/positive_list" },
+        "absorption": { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0, "maximum": 2 } },
+        "scattering": { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0, "maximum": 1 } }
+      }
+    },
+    "porous": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layers", "backing"],
+      "properties": {
+        "layers": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/layer" } },
+        "backing": { "enum": ["rigid", "air_gap"] },
+        "air_gap_m": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "if": { "properties": { "backing": { "const": "air_gap" } }, "required": ["backing"] },
+      "then": { "required": ["air_gap_m"] }
+    },
+    "surface_impedance": {
+      "description": "Specific impedance normalized by the characteristic impedance of air.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["freq_hz", "z_re", "z_im"],
+      "properties": {
+        "freq_hz": { "$ref": "#/$defs/positive_list" },
+        "z_re": { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0 } },
+        "z_im": { "type": "array", "minItems": 1, "items": { "type": "number" } }
+      }
+    },
+    "mechanical": {
+      "description": "Panel and structural data (enclosures).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["density_kg_m3", "youngs_modulus_pa", "poisson_ratio"],
+      "properties": {
+        "density_kg_m3": { "type": "number", "exclusiveMinimum": 0 },
+        "youngs_modulus_pa": { "type": "number", "exclusiveMinimum": 0 },
+        "poisson_ratio": { "type": "number", "exclusiveMinimum": -1, "maximum": 0.5 },
+        "loss_factor": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "positive_list": { "type": "array", "minItems": 1, "items": { "type": "number", "exclusiveMinimum": 0 } },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "thickness_m", "flow_resistivity_pa_s_m2"],
+      "properties": {
+        "model": { "enum": ["delany_bazley", "miki", "jca"] },
+        "thickness_m": { "type": "number", "exclusiveMinimum": 0 },
+        "flow_resistivity_pa_s_m2": { "type": "number", "exclusiveMinimum": 0 },
+        "porosity": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "tortuosity": { "type": "number", "minimum": 1 },
+        "viscous_length_m": { "type": "number", "exclusiveMinimum": 0 },
+        "thermal_length_m": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "if": { "properties": { "model": { "const": "jca" } } },
+      "then": { "required": ["porosity", "tortuosity", "viscous_length_m", "thermal_length_m"] }
+    }
+  }
+}
