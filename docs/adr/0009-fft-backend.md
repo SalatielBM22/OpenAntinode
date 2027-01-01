@@ -35,19 +35,17 @@ With Clang-built KFR AVX2, for real transforms of 1024 to 262144 points (powers 
 
 With GCC-built KFR the lead shrinks or disappears: AVX2 was slower than FFTW for f64 up to 16384 points, and the AVX-512 build took up to 2.9 times as long as the Clang one. KFR's README at that commit rates GCC on Linux as full performance; this machine disagrees.
 
-A GCC 13.3 program linked against the Clang-built `libkfr_dft.a` ran within 5 % of the all-Clang build and gave matching output checksums.
-
 ## Decision
 
 1. `core/` sees only a `Spectrum` port.
-2. KFR is the default adapter; sizes are padded to powers of two. **`libkfr_dft` is built with Clang**, also when the rest of the project uses GCC.
+2. KFR is the default adapter; sizes are padded to powers of two. `libkfr_dft` is built with the project toolchain, Clang with libc++ (ADR-0002).
 3. FFTW (GPL-2.0-or-later) is the independent check in tests.
 4. `libfftl` is not a default dependency. It offers the FFTW3 C interface, so it can replace the FFTW adapter, in test builds without sanitizers only.
 
 ## Consequences
 
-* The build needs Clang installed even for a GCC build. Mixing the two was tried only with the calls in the benchmark.
-* `libfftl` embeds a Julia runtime. It did not run under AddressSanitizer or ThreadSanitizer (GCC 13.3), which conflicts with ADR-0002. Start-up plus one transform took 38 ms against 5 ms for FFTW. It needed Julia 1.13.6 to build; 1.12.7 failed the trim verifier.
+* The table was measured with libstdc++. With Clang 20.1.2 and libc++, `libkfr_dft` (AVX2) compiles; its speed was not measured again.
+* `libfftl` embeds a Julia runtime. It did not run under AddressSanitizer or ThreadSanitizer (GCC 13.3; not retried with Clang), which conflicts with ADR-0002. Start-up plus one transform took 38 ms against 5 ms for FFTW. It needed Julia 1.13.6 to build; 1.12.7 failed the trim verifier.
 * KFR was **not** run under sanitizers: its ASan build exceeded a 560 s limit. That is the first CI job (risk R-17).
-* GCC needs a lot of memory for KFR's AVX-512 kernels: on this 7.8 GB machine the default settings were killed (largest compiler process 6.1 GB). With `--param ggc-min-expand=5 --param ggc-min-heapsize=32768` it built in 13 minutes, peaking at 5.3 GB; GCC documents that these two parameters do not change the generated code.
+* History from before ADR-0002 dropped GCC: it needs a lot of memory for KFR's AVX-512 kernels: on this 7.8 GB machine the default settings were killed (largest compiler process 6.1 GB). With `--param ggc-min-expand=5 --param ggc-min-heapsize=32768` it built in 13 minutes, peaking at 5.3 GB; GCC documents that these two parameters do not change the generated code.
 * The numbers are from one virtual machine. Repeat them on the target before relying on them.

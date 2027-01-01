@@ -73,7 +73,13 @@ docs/       adr/, architecture/, acoustics/, references/
 
 ## 6. Build and check
 
-Needs CMake 3.28+, a C++23 compiler, Python 3.11+ with `jsonschema`.
+Needs CMake 3.28+, Clang 20 with libc++ (GCC is not supported, [ADR-0002](docs/adr/0002-cpp23-sanitizers-oracles.md)), Python 3.11+ with `jsonschema`. On Ubuntu 24.04:
+
+```bash
+sudo apt install clang-20 llvm-20 libclang-rt-20-dev libc++-20-dev libc++abi-20-dev
+```
+
+Another Clang: add `-DCMAKE_CXX_COMPILER=...` to the configure step.
 
 ```bash
 cmake --preset asan && cmake --build --preset asan && ctest --preset asan
