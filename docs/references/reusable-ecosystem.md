@@ -12,11 +12,10 @@ Licenses are listed in [LICENSING.md](../../LICENSING.md).
 | `CLI11` | `oa` command line parser | adopt (P0, ADR-0012) |
 | `libsodium` | SHA-256 hashing (`INV-08`, system C ABI) | adopt (P0, ADR-0012) |
 | `Catch2` | unit tests and floating-point oracle matchers | adopt (P0, ADR-0012) |
-| `pocketfft` | fast-build / sanitizer FFT adapter (mitigates R-17) | adopt (P0, ADR-0012) |
 | KFR | FFT, filters, resampling | adopt: default FFT (ADR-0009) |
 | FFTW | independent FFT check | adopt in tests |
 | `libfftl` (FFTL.jl) | FFT with the FFTW3 interface | optional; not a default |
-| `Eigen` (3.4.x) | linear algebra (Ceres dependency, `EIGEN_MPL2_ONLY`) | adopt (P1, ADR-0012) |
+| `Eigen` (3.4.0) | linear algebra (Ceres dependency, `EIGEN_MPL2_ONLY`) | adopt (P1, ADR-0012) |
 | SCS | convex cone solver (`3.4.0`) | adopt (P1, ADR-0010, ADR-0012) |
 | Ceres Solver | nonlinear least squares with automatic derivatives (`2.2.0`) | adopt (P1, ADR-0010, ADR-0012) |
 | `dr_wav` (`dr_libs`) | WAV impulse response reader (C single-header) | adopt (P1, ADR-0012) |
